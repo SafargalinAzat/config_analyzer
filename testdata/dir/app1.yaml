@@ -1,0 +1,4 @@
+log:
+  level: debug
+bind: 127.0.0.1
+tls_disabled: true

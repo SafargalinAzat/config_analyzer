@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package analyzer;
+
+option go_package = "config_analyzer/gen/proto";
+
+service AnalyzerService {
+  rpc Analyze (AnalyzeRequest) returns (AnalyzeResponse);
+}
+
+message AnalyzeRequest {
+  string config = 1;
+}
+
+message Problem {
+  string severity = 1;
+  string rule_name = 2;
+  string field = 3;
+  string value = 4;
+  string description = 5;
+  string recommendation = 6;
+}
+
+message AnalyzeResponse {
+  repeated Problem problems = 1;
+  int32 count = 2;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  string status = 1;
+}
